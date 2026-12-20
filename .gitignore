@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Node.js
+node_modules/
+dist/
+build/
+
+# Environment files
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.venv/
+__pycache__/
+*.py[cod]
