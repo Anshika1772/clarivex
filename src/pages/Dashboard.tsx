@@ -83,6 +83,13 @@ const inputTypeLabels: Record<string, string> = {
   transcript: "Voice-note transcript",
 };
 
+const statusOrder: InvestigationStatus[] = [
+  "draft",
+  "investigating",
+  "completed",
+  "archived",
+];
+
 export const Dashboard = () => {
   const totalInvestigations = DEMO_DATA.length;
   const pendingClarifications = DEMO_DATA.reduce(
@@ -123,16 +130,18 @@ export const Dashboard = () => {
     <div className="min-h-screen bg-slate-50">
       <Navbar />
 
-      <div className="flex">
+      <div className="flex flex-col lg:flex-row">
         <Sidebar />
         <main className="flex-1">
           <div className="container-page py-8">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-10">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-10">
               <div>
                 <h1 className="text-3xl font-bold text-slate-900 mb-1">Dashboard</h1>
-                <p className="text-sm text-slate-500">Overview of your investigations</p>
+                <p className="text-sm text-slate-500">
+                  Overview of your investigations
+                </p>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 w-full lg:w-auto justify-end lg:justify-start">
                 <Link to="/investigations/new">
                   <Button>New Investigation</Button>
                 </Link>
@@ -148,8 +157,12 @@ export const Dashboard = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm text-slate-500">{stat.title}</p>
-                        <p className="text-2xl font-bold text-slate-900">{stat.value}</p>
-                        <p className="text-xs text-slate-400 mt-1">{stat.change}</p>
+                        <p className="text-2xl font-bold text-slate-900">
+                          {stat.value}
+                        </p>
+                        <p className="text-xs text-slate-400 mt-1">
+                          {stat.change}
+                        </p>
                       </div>
                       <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
                         <Icon className="w-5 h-5" />
@@ -171,40 +184,65 @@ export const Dashboard = () => {
                     </Link>
                   </CardHeader>
                   <CardContent className="p-0 pt-0">
-                    <div className="border-t border-slate-100">
-                      {DEMO_DATA.map((inv) => (
-                        <div key={inv.id} className="flex items-center justify-between py-4 border-b border-slate-100 last:border-b-0">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
-                              <Mail className="w-5 h-5" />
-                            </div>
-                            <div>
-                              <Link
-                                to={`/investigations/${inv.id}`}
-                                className="font-medium text-slate-900 hover:text-blue-600 transition-colors"
-                              >
-                                {inv.projectName}
-                              </Link>
-                              <p className="text-xs text-slate-500">
-                                {inputTypeLabels[inv.inputType]} &middot;{" "}
-                                {new Date(inv.updatedAt).toLocaleDateString()}
-                              </p>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Badge variant="outline" className={statusVariants[inv.status]}>
-                              {statusLabels[inv.status]}
-                            </Badge>
-                            <Badge
-                              variant="secondary"
-                              className="ml-2 hidden sm:inline-flex"
-                            >
-                              {inv.pendingClarifications} open
-                            </Badge>
-                          </div>
+                    {DEMO_DATA.length === 0 ? (
+                      <div className="p-8 text-center">
+                        <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mx-auto mb-4">
+                          <FileText className="w-6 h-6" />
                         </div>
-                      ))}
-                    </div>
+                        <h3 className="font-semibold text-slate-900 mb-2">
+                          No investigations yet
+                        </h3>
+                        <p className="text-sm text-slate-500 mb-6">
+                          Start your first investigation to see results here.
+                        </p>
+                        <Button asChild>
+                          <Link to="/investigations/new">
+                            Start Investigation
+                          </Link>
+                        </Button>
+                      </div>
+                    ) : (
+                      <div className="border-t border-slate-100">
+                        {DEMO_DATA.map((inv) => (
+                          <div
+                            key={inv.id}
+                            className="flex items-center justify-between py-4 border-b border-slate-100 last:border-b-0"
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
+                                <Mail className="w-5 h-5" />
+                              </div>
+                              <div>
+                                <Link
+                                  to={`/investigations/${inv.id}`}
+                                  className="font-medium text-slate-900 hover:text-blue-600 transition-colors"
+                                >
+                                  {inv.projectName}
+                                </Link>
+                                <p className="text-xs text-slate-500">
+                                  {inputTypeLabels[inv.inputType]} &middot;{" "}
+                                  {new Date(inv.updatedAt).toLocaleDateString()}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Badge
+                                variant="outline"
+                                className={statusVariants[inv.status]}
+                              >
+                                {statusLabels[inv.status]}
+                              </Badge>
+                              <Badge
+                                variant="secondary"
+                                className="ml-2 hidden sm:inline-flex"
+                              >
+                                {inv.pendingClarifications} open
+                              </Badge>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </CardContent>
                   <CardFooter>
                     <p className="text-xs text-slate-400">
@@ -226,16 +264,28 @@ export const Dashboard = () => {
                   </CardHeader>
                   <CardContent className="pt-0">
                     <div className="space-y-5">
-                      {["draft", "investigating", "completed", "archived"].map((status) => {
-                        const count = DEMO_DATA.filter((i) => i.status === status).length;
+                      {statusOrder.map((status) => {
+                        const count = DEMO_DATA.filter(
+                          (i) => i.status === status,
+                        ).length;
                         return (
-                          <div key={status} className="flex items-center justify-between text-sm">
-                            <span className="text-slate-600">{statusLabels[status as InvestigationStatus]}</span>
+                          <div
+                            key={status}
+                            className="flex items-center justify-between text-sm"
+                          >
+                            <span className="text-slate-600">
+                              {statusLabels[status]}
+                            </span>
                             <div className="flex items-center gap-2">
-                              <Badge variant="outline" className={statusVariants[status as InvestigationStatus]}>
-                                {statusLabels[status as InvestigationStatus]}
+                              <Badge
+                                variant="outline"
+                                className={statusVariants[status]}
+                              >
+                                {statusLabels[status]}
                               </Badge>
-                              <span className="font-medium text-slate-900">{count}</span>
+                              <span className="font-medium text-slate-900">
+                                {count}
+                              </span>
                             </div>
                           </div>
                         );

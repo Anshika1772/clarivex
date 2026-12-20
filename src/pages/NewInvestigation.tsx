@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FileText, Mail, MessageCircle, Mic, Play } from "lucide-react";
+import { FileText, Mail, MessageCircle, Mic, Play, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
@@ -17,6 +17,7 @@ const INPUT_TYPES: { value: InputType; label: string; icon: React.ElementType; h
 ];
 
 const EXAMPLE_REQUEST = "I need an online store, fast.";
+const MIN_REQUEST_LENGTH = 10;
 
 export const NewInvestigation = () => {
   const [form, setForm] = useState({
@@ -33,8 +34,8 @@ export const NewInvestigation = () => {
     const next: Record<string, string> = {};
     if (!form.projectName.trim()) next.projectName = "Project name is required";
     if (!form.clientRequest.trim()) next.clientRequest = "Client request is required";
-    if (form.clientRequest.trim().length < 10) {
-      next.clientRequest = "Please provide more detail (at least 10 characters)";
+    if (form.clientRequest.trim().length < MIN_REQUEST_LENGTH) {
+      next.clientRequest = `Please provide more detail (at least ${MIN_REQUEST_LENGTH} characters)`;
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -44,6 +45,7 @@ export const NewInvestigation = () => {
     e.preventDefault();
     if (!validate()) return;
     setSubmitting(true);
+    // Simulate submission hand-off to the backend (not implemented in this milestone).
     setTimeout(() => {
       navigate("/investigations/demo-001/results", {
         state: {
@@ -61,6 +63,8 @@ export const NewInvestigation = () => {
       clientRequest: EXAMPLE_REQUEST,
     }));
   };
+
+  const requestCharCount = form.clientRequest.trim().length;
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -144,14 +148,19 @@ export const NewInvestigation = () => {
                   }
                   error={errors.clientRequest}
                 />
-                <div className="flex items-center gap-2 mt-3">
-                  <Button type="button" variant="ghost" size="sm" onClick={loadExample}>
-                    <Play className="w-3 h-3 mr-1" /> Load example request
-                  </Button>
+                <div className="flex items-center justify-between mt-2">
                   <span className="text-xs text-slate-400">
-                    Example: “{EXAMPLE_REQUEST}”
+                    {requestCharCount}/{MIN_REQUEST_LENGTH} minimum
                   </span>
+                  <div className="flex items-center gap-2">
+                    <Button type="button" variant="ghost" size="sm" onClick={loadExample}>
+                      <Play className="w-3 h-3 mr-1" /> Load example request
+                    </Button>
+                  </div>
                 </div>
+                <span className="text-xs text-slate-400">
+                  Example: “{EXAMPLE_REQUEST}”
+                </span>
               </div>
 
               <Separator />
@@ -171,8 +180,20 @@ export const NewInvestigation = () => {
                 />
               </div>
 
-              <Button type="submit" size="lg" disabled={submitting} className="w-full">
-                {submitting ? "Submitting..." : "Start Investigation"}
+              <Button
+                type="submit"
+                size="lg"
+                disabled={submitting}
+                className="w-full"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Submitting…
+                  </>
+                ) : (
+                  "Start Investigation"
+                )}
               </Button>
             </form>
 

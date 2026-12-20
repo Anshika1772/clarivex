@@ -1,15 +1,33 @@
 import React from "react";
 import { cn } from "@/utils/cn";
 
+type CardVariant = "default" | "borderless";
+
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
+  variant?: CardVariant;
 }
 
-export const Card = React.forwardRef<HTMLDivElement, CardProps>(({ className, children, ...props }, ref) => (
-  <div ref={ref} className={cn("relative overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md", className)} {...props}>
-    {children}
-  </div>
-));
+const cardVariants: Record<CardVariant, string> = {
+  default: "border border-slate-200 shadow-sm",
+  borderless: "border-transparent shadow-none",
+};
+
+export const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, children, variant = "default", ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        "relative overflow-hidden rounded-xl bg-white transition-shadow hover:shadow-md",
+        cardVariants[variant],
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </div>
+  ),
+);
 Card.displayName = "Card";
 
 export const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
@@ -50,7 +68,7 @@ CardContent.displayName = "CardContent";
 
 export const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, children, ...props }, ref) => (
-    <div ref={ref} className={cn("flex items-center p-6 pt-0", className)} {...props}>
+    <div ref={ref} className={cn("flex items-center p-6 pt-0 border-t border-slate-100", className)} {...props}>
       {children}
     </div>
   ),

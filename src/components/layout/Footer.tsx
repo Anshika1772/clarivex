@@ -4,7 +4,7 @@ import { Separator } from "@/components/ui/Label";
 export const Footer = () => (
   <footer className="border-t border-slate-200 bg-white">
     <div className="container-page py-10 md:py-14">
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 md:gap-12 mb-10 md:mb-12">
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 md:gap-12 mb-10 md:mb-12">
         <div className="col-span-full md:col-span-2">
           <h3 className="text-sm font-semibold text-slate-900 mb-3">About CLARIVEX</h3>
           <p className="text-sm text-slate-600 leading-relaxed max-w-xs">

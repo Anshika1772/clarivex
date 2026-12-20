@@ -1,4 +1,4 @@
-import React, { type ReactElement } from "react";
+import React from "react";
 import { cn } from "@/utils/cn";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -26,21 +26,22 @@ const sizes = {
   lg: "px-5 py-2.5 text-base",
 };
 
-export const Button = React.forwardRef<HTMLElement, ButtonProps>(
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", asChild, children, ...props }, ref) => {
     const classes = cn(base, variants[variant], sizes[size], className);
 
     if (asChild) {
-      const child = React.Children.only(children) as ReactElement;
+      const child = React.Children.only(children) as React.ReactElement;
+      const childProps = child.props as Record<string, unknown>;
       return React.cloneElement(child, {
         ref,
-        className: cn(classes, (child.props as { className?: string }).className),
+        className: cn(classes, childProps.className as string | undefined),
         ...props,
       } as never);
     }
 
     return (
-      <button className={classes} ref={ref as React.Ref<HTMLButtonElement>} {...props}>
+      <button className={classes} ref={ref} {...props}>
         {children}
       </button>
     );

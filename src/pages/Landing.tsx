@@ -74,9 +74,9 @@ export const Landing = () => (
   <div className="min-h-screen bg-white text-slate-900">
     <Navbar />
 
-    <section className="pt-20 pb-24 md:pt-32 md:pb-32 px-4">
+    <section className="pt-16 pb-24 md:pt-24 md:pb-32 px-4">
       <div className="container-page text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-100 bg-blue-50 text-blue-700 text-xs font-semibold mb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-100 bg-blue-50 text-blue-700 text-xs font-semibold mb-6">
           Pre-development investigation
         </div>
         <h1 className="text-balance text-4xl md:text-6xl font-bold tracking-tight leading-tight mb-6">
@@ -88,13 +88,13 @@ export const Landing = () => (
           evidence-backed project briefs before development begins. It investigates what the
           client stated, what is unclear, what is missing, and what risks could affect the project.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild size="lg">
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <Button asChild size="lg" className="w-full sm:w-auto">
             <Link to="/investigations/new" className="flex items-center gap-2">
               Start Investigation <ArrowRight className="w-4 h-4" />
             </Link>
           </Button>
-          <Button variant="ghost" size="lg" asChild>
+          <Button variant="ghost" size="lg" asChild className="w-full sm:w-auto">
             <Link to="#" className="flex items-center gap-2">
               See how it works
             </Link>
@@ -112,27 +112,33 @@ export const Landing = () => (
             ask for everything they need — and the cost of discovering that mid-build is high.
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="card p-6">
+        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+          <div className="card p-6 md:p-8">
             <div className="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 mb-4">
               <Zap className="w-5 h-5" />
             </div>
             <h3 className="font-semibold text-slate-900 mb-2">Vague briefs</h3>
-            <p className="text-sm text-slate-600">"I need an online store, fast." — actionable? No.</p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              "I need an online store, fast." — actionable? No.
+            </p>
           </div>
-          <div className="card p-6">
+          <div className="card p-6 md:p-8">
             <div className="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center text-red-600 mb-4">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <h3 className="font-semibold text-slate-900 mb-2">Hidden risks</h3>
-            <p className="text-sm text-slate-600">Dependencies and compliance gaps surface too late.</p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Dependencies and compliance gaps surface too late.
+            </p>
           </div>
-          <div className="card p-6">
+          <div className="card p-6 md:p-8">
             <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 mb-4">
               <Users className="w-5 h-5" />
             </div>
             <h3 className="font-semibold text-slate-900 mb-2">Rework loops</h3>
-            <p className="text-sm text-slate-600">Assumptions become features, then become bugs.</p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Assumptions become features, then become bugs.
+            </p>
           </div>
         </div>
       </div>
@@ -146,16 +152,20 @@ export const Landing = () => (
             Four steps from a vague request to a human-approved brief.
           </p>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {howItWorks.map((step) => (
-            <div key={step.step} className="flex flex-col items-start gap-4">
+            <div key={step.step} className="flex flex-col items-start gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
-                  <span className="font-bold">{step.step}</span>
+                <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                  <span className="font-bold text-sm">{step.step}</span>
                 </div>
-                <h3 className="font-semibold text-slate-900">{step.title}</h3>
+                <div>
+                  <h3 className="font-semibold text-slate-900">{step.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mt-1">
+                    {step.description}
+                  </p>
+                </div>
               </div>
-              <p className="text-sm text-slate-600 leading-relaxed">{step.description}</p>
             </div>
           ))}
         </div>
@@ -192,7 +202,7 @@ export const Landing = () => (
             Everything you need to turn a rough request into a defensible project brief.
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
           {features.map((feature) => (
             <Card key={feature.title} className="p-6">
               <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 mb-4">
@@ -204,7 +214,7 @@ export const Landing = () => (
           ))}
         </div>
         <div className="mt-16 text-center">
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="w-full sm:w-auto">
             <Link to="/investigations/new" className="flex items-center gap-2">
               Start your first investigation <ArrowRight className="w-4 h-4" />
             </Link>

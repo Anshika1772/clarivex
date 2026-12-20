@@ -277,6 +277,14 @@ export const InvestigationResults = () => {
   const state = (location.state ?? {}) as LocationState;
   const navigate = useNavigate();
 
+  const hasFindings =
+    confirmedRequirements.length > 0 ||
+    unclearRequirements.length > 0 ||
+    missingRequirements.length > 0 ||
+    risks.length > 0 ||
+    evidence.length > 0 ||
+    questions.length > 0;
+
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar />
@@ -334,52 +342,74 @@ export const InvestigationResults = () => {
 
         {/* Findings sections */}
         <div className="space-y-0">
-          <FindingCard
-            type="confirmed"
-            title="Confirmed Requirements"
-            items={confirmedRequirements.map((r) => renderRequirementItem(r, "confirmed"))}
-            emptyMessage="No requirements confirmed by the client's words."
-          />
-          <FindingCard
-            type="unclear"
-            title="Unclear Requirements"
-            items={unclearRequirements.map((r) => renderRequirementItem(r, "unclear"))}
-            emptyMessage="No unclear requirements identified."
-          />
-          <FindingCard
-            type="missing"
-            title="Missing Requirements"
-            items={missingRequirements.map((r) => renderRequirementItem(r, "missing"))}
-            emptyMessage="No missing requirements identified."
-          />
-          <FindingCard
-            type="risk"
-            title="Risk Register"
-            items={risks.map((r) => renderRiskItem(r))}
-            emptyMessage="No risks identified."
-          />
-          <FindingCard
-            type="evidence"
-            title="Evidence"
-            items={evidence.map((e) => renderEvidenceItem(e))}
-            emptyMessage="No evidence traced."
-          />
-          <FindingCard
-            type="question"
-            title="Clarification Questions"
-            items={questions.map((q) => renderQuestionItem(q))}
-            emptyMessage="No clarification questions."
-          />
+          {hasFindings ? (
+            <>
+              <FindingCard
+                type="confirmed"
+                title="Confirmed Requirements"
+                items={confirmedRequirements.map((r) => renderRequirementItem(r, "confirmed"))}
+                emptyMessage="No requirements confirmed by the client's words."
+              />
+              <FindingCard
+                type="unclear"
+                title="Unclear Requirements"
+                items={unclearRequirements.map((r) => renderRequirementItem(r, "unclear"))}
+                emptyMessage="No unclear requirements identified."
+              />
+              <FindingCard
+                type="missing"
+                title="Missing Requirements"
+                items={missingRequirements.map((r) => renderRequirementItem(r, "missing"))}
+                emptyMessage="No missing requirements identified."
+              />
+              <FindingCard
+                type="risk"
+                title="Risk Register"
+                items={risks.map((r) => renderRiskItem(r))}
+                emptyMessage="No risks identified."
+              />
+              <FindingCard
+                type="evidence"
+                title="Evidence"
+                items={evidence.map((e) => renderEvidenceItem(e))}
+                emptyMessage="No evidence traced."
+              />
+              <FindingCard
+                type="question"
+                title="Clarification Questions"
+                items={questions.map((q) => renderQuestionItem(q))}
+                emptyMessage="No clarification questions."
+              />
+            </>
+          ) : (
+            <Card className="mb-8">
+              <CardContent className="p-12 text-center">
+                <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mx-auto mb-4">
+                  <ShieldAlert className="w-8 h-8" />
+                </div>
+                <h3 className="font-semibold text-slate-900 mb-2">No findings yet</h3>
+                <p className="text-sm text-slate-500 mb-6">
+                  Start an investigation to see confirmed requirements, risks, and clarification
+                  questions.
+                </p>
+                <Button asChild>
+                  <Link to="/investigations/new">Start Investigation</Link>
+                </Button>
+              </CardContent>
+            </Card>
+          )}
         </div>
 
         <CardFooter className="mt-8 pt-6 border-t border-slate-100">
           <div className="flex items-center justify-between">
             <p className="text-xs text-slate-400">
-              Clarivex frontend milestone — demo data only. Backend and LangGraph agents integrate next.
+              Clarivex frontend milestone — demo data only. Backend and LangGraph agents integrate
+              next.
             </p>
             <Button variant="ghost" onClick={() => navigate("/")}>
               Done
-            </Button>          </div>
+            </Button>
+          </div>
         </CardFooter>
       </div>
 
