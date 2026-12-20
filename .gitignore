@@ -45,6 +45,8 @@ htmlcov/
 .env.development.local
 .env.test.local
 .env.production.local
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*
@@ -60,3 +62,58 @@ htmlcov/
 # OS
 Thumbs.db
 ehthumbs.db
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs/Zensical documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# PyCharm / JetBrains
+# JetBrains specific template is maintained in a separate JetBrains.gitignore that can
+# be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
+# and can be added to the global gitignore or merged into this file.
+
+# Abstra
+.abstra/
+
+# Temporary file for partial code execution
+tempCodeRunnerFile.py
+
+# Ruff stuff
+.ruff_cache/
+
+# PyPI configuration file
+.pypirc
+
+# Marimo
+marimo/_static/
+marimo/_lsp/
+__marimo__/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Ruff cache
+.ruff_cache/
+
+# Backend virtual environment
+backend/.venv/
