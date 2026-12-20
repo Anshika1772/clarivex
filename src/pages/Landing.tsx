@@ -1,9 +1,10 @@
-import { ArrowRight, Globe, ShieldCheck, Users, Zap } from "lucide-react";
+import { ArrowRight, Zap, ShieldCheck, Users, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { VantaHalo } from "@/components/ui/VantaHalo";
 
 const howItWorks = [
   {
@@ -74,27 +75,35 @@ export const Landing = () => (
   <div className="min-h-screen bg-white text-slate-900">
     <Navbar />
 
-    <section className="pt-16 pb-24 md:pt-24 md:pb-32 px-4">
-      <div className="container-page text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-100 bg-blue-50 text-blue-700 text-xs font-semibold mb-6">
-          Pre-development investigation
+    <section className="relative min-h-[700px] flex items-center justify-center overflow-hidden bg-slate-900">
+      <div className="absolute inset-0 z-0">
+        <VantaHalo className="w-full h-full" backgroundColor={0x0a0a12} baseColor={0x2563eb} minHeight={700} />
+      </div>
+      <div className="absolute inset-0 z-10 bg-slate-900/55 backdrop-blur-sm" />
+
+      <div className="relative z-20 px-4 max-w-4xl text-center">
+        <div className="animate-fade-in-scale mb-8">
+          <img src="/favicon.svg" alt="CLARIVEX" className="w-24 h-24 mx-auto drop-shadow-lg" />
         </div>
-        <h1 className="text-balance text-4xl md:text-6xl font-bold tracking-tight leading-tight mb-6">
+
+        <h1 className="text-balance text-4xl md:text-6xl font-bold text-white tracking-tight leading-tight mb-6">
           Don't build on assumptions.<br />
-          <span className="text-blue-600">Build on clarity.</span>
+          <span className="text-blue-400">Build on clarity.</span>
         </h1>
-        <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+
+        <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
           CLARIVEX transforms vague client project requests into clear, structured,
           evidence-backed project briefs before development begins. It investigates what the
           client stated, what is unclear, what is missing, and what risks could affect the project.
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button asChild size="lg" className="w-full sm:w-auto">
             <Link to="/investigations/new" className="flex items-center gap-2">
               Start Investigation <ArrowRight className="w-4 h-4" />
             </Link>
           </Button>
-          <Button variant="ghost" size="lg" asChild className="w-full sm:w-auto">
+          <Button variant="secondary" size="lg" asChild className="w-full sm:w-auto">
             <Link to="#" className="flex items-center gap-2">
               See how it works
             </Link>
