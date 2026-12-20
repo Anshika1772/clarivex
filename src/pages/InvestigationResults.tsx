@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { ChevronRight, ShieldAlert, AlertTriangle } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/Badge";
@@ -15,199 +15,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { AgentStatusCard } from "@/components/investigation/AgentStatus";
 import { FindingCard } from "@/components/investigation/FindingCard";
 import { PriorityBadge } from "@/components/investigation/AgentStatus";
+import { mockInvestigationService } from "@/services/mockInvestigationService";
 import type {
-  AgentFinding,
   ClarificationQuestion,
   EvidenceItem,
   RequirementItem,
   RiskItem,
 } from "@/types";
-
-interface LocationState {
-  projectName?: string;
-  clientRequest?: string;
-  inputType?: string;
-}
-
-const MOCK_NOTICE =
-  "Demo data — clearly labelled mock findings. No AI agents ran; nothing here is real analysis.";
-
-const confirmedRequirements: RequirementItem[] = [
-  {
-    id: "req-1",
-    title: "Online store / e-commerce website",
-    description: "Client wants an online store where customers can browse products.",
-    source: "“I need an online store, fast.”",
-  },
-  {
-    id: "req-2",
-    title: "Product browsing",
-    description: "Customers must be able to browse products.",
-    source: "“…where customers can browse products and pay.”",
-  },
-  {
-    id: "req-3",
-    title: "Payment capability",
-    description: "Customers must be able to pay for products.",
-    source: "“…where customers can browse products and pay.”",
-  },
-  {
-    id: "req-4",
-    title: "Performance / speed",
-    description: "The store should be fast.",
-    source: "“It should be fast.”",
-  },
-];
-
-const unclearRequirements: RequirementItem[] = [
-  {
-    id: "unclear-1",
-    title: "Platform / technology",
-    description: "No mention of which platform, CMS, or stack should be used.",
-    source: "“I need an online store” — no platform specified.",
-  },
-  {
-    id: "unclear-2",
-    title: "Product catalogue size",
-    description: "How many products will be listed is not stated.",
-    source: "“browse products” — quantity undefined.",
-  },
-  {
-    id: "unclear-3",
-    title: "Definition of fast",
-    description: "No measurable performance target (load time, uptime, etc.).",
-    source: "“It should be fast.”",
-  },
-];
-
-const missingRequirements: RequirementItem[] = [
-  {
-    id: "missing-1",
-    title: "Payment provider",
-    description: "No payment gateway or method mentioned (Stripe, PayPal, cards, etc.).",
-  },
-  {
-    id: "missing-2",
-    title: "Product inventory management",
-    description: "No mention of stock tracking or inventory levels.",
-  },
-  {
-    id: "missing-3",
-    title: "Shipping / fulfilment",
-    description: "No shipping zones, rates, or fulfilment process described.",
-  },
-  {
-    id: "missing-4",
-    title: "User accounts",
-    description: "No mention of customer registration, login, or order history.",
-  },
-];
-
-const risks: RiskItem[] = [
-  {
-    id: "risk-1",
-    title: "Scope creep",
-    description: "Vague brief allows features to expand without boundaries during build.",
-    priority: "high",
-    category: "Scope",
-    likelihood: "high",
-    impact: "high",
-  },
-  {
-    id: "risk-2",
-    title: "Undefined payment flow",
-    description: "No payment provider selected risks delays and rework late in development.",
-    priority: "high",
-    category: "Technical",
-    likelihood: "high",
-    impact: "high",
-  },
-  {
-    id: "risk-3",
-    title: "Performance expectation mismatch",
-    description: "“Fast” is undefined; client and developer may have different expectations.",
-    priority: "medium",
-    category: "Quality",
-    likelihood: "medium",
-    impact: "medium",
-  },
-];
-
-const evidence: EvidenceItem[] = [
-  { id: "ev-1", clientPhrase: "“I need an online store, fast.”", finding: "Online store / e-commerce website", section: "confirmed" },
-  { id: "ev-2", clientPhrase: "“…where customers can browse products and pay.”", finding: "Product browsing", section: "confirmed" },
-  { id: "ev-3", clientPhrase: "“…where customers can browse products and pay.”", finding: "Payment capability", section: "confirmed" },
-  { id: "ev-4", clientPhrase: "“It should be fast.”", finding: "Performance / speed", section: "confirmed" },
-  { id: "ev-5", clientPhrase: "“I need an online store”", finding: "Platform / technology not specified", section: "unclear" },
-];
-
-const questions: ClarificationQuestion[] = [
-  {
-    id: "q-1",
-    question: "Which e-commerce platform do you prefer (Shopify, WooCommerce, custom build)?",
-    reason: "Platform affects timeline, cost, and hosting requirements.",
-    priority: "critical",
-    relatedSection: "unclear",
-    agent: "Clarification Agent",
-  },
-  {
-    id: "q-2",
-    question: "Which payment methods should be supported (cards, PayPal, Apple Pay)?",
-    reason: "No payment provider was mentioned in the request.",
-    priority: "high",
-    relatedSection: "missing",
-    agent: "Clarification Agent",
-  },
-  {
-    id: "q-3",
-    question: "How many products will be in the initial catalogue?",
-    reason: "Catalogue size affects site architecture and admin tooling.",
-    priority: "medium",
-    relatedSection: "unclear",
-    agent: "Clarification Agent",
-  },
-  {
-    id: "q-4",
-    question: "What does “fast” mean — target page load time in seconds?",
-    reason: "Performance target needs to be measurable and testable.",
-    priority: "medium",
-    relatedSection: "unclear",
-    agent: "Clarification Agent",
-  },
-];
-
-const agentFindings: AgentFinding[] = [
-  {
-    agent: "Requirement Analyst",
-    status: "completed",
-    findings: confirmedRequirements.map((r) => r.title),
-    confidence: 85,
-  },
-  {
-    agent: "Intent Detective",
-    status: "completed",
-    findings: ["Underlying objective: sell products online", "Ambiguity: platform and scale undefined"],
-    confidence: 70,
-  },
-  {
-    agent: "Risk Analyst",
-    status: "completed",
-    findings: risks.map((r) => r.title),
-    confidence: 80,
-  },
-  {
-    agent: "Clarification Agent",
-    status: "completed",
-    findings: questions.map((q) => q.question),
-    confidence: 90,
-  },
-  {
-    agent: "Validation Agent",
-    status: "completed",
-    findings: ["All confirmed requirements traced to client phrases", "No unsupported assumptions marked as confirmed"],
-    confidence: 95,
-  },
-] as AgentFinding[];
 
 const renderRequirementItem = (item: RequirementItem, type: string) => (
   <div key={item.id} className="p-4 border border-slate-100 rounded-lg bg-white">
@@ -273,17 +87,33 @@ const renderQuestionItem = (item: ClarificationQuestion) => (
 );
 
 export const InvestigationResults = () => {
-  const location = useLocation();
-  const state = (location.state ?? {}) as LocationState;
+  const { id } = useParams();
   const navigate = useNavigate();
 
+  const investigation = mockInvestigationService.getInvestigation(id ?? "");
+
+  if (!investigation) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-xl font-semibold text-slate-900 mb-2">
+            Investigation not found
+          </h2>
+          <p className="text-sm text-slate-500">
+            The investigation you requested does not exist.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   const hasFindings =
-    confirmedRequirements.length > 0 ||
-    unclearRequirements.length > 0 ||
-    missingRequirements.length > 0 ||
-    risks.length > 0 ||
-    evidence.length > 0 ||
-    questions.length > 0;
+    investigation.confirmedRequirements.length > 0 ||
+    investigation.unclearRequirements.length > 0 ||
+    investigation.missingRequirements.length > 0 ||
+    investigation.risks.length > 0 ||
+    investigation.evidence.length > 0 ||
+    investigation.questions.length > 0;
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -296,27 +126,42 @@ export const InvestigationResults = () => {
               Investigation Results
             </h1>
             <p className="text-sm text-slate-500">
-              Findings for {state.projectName ?? "Untitled project"}
+              Findings for {investigation.projectName}
             </p>
           </div>
           <div className="flex items-center gap-3">
             <Button variant="ghost" asChild>
               <Link to="/">Back to dashboard</Link>
             </Button>
-            <Button variant="secondary" asChild>
-              <Link to="/investigations/new">New Investigation</Link>
-            </Button>
+            {investigation.questions.some((q) => q.status === "pending") ? (
+              <Button variant="secondary" asChild>
+                <Link to={`/investigations/${id}/clarify`}>
+                  Answer Clarification Questions
+                </Link>
+              </Button>
+            ) : (
+              <Button variant="ghost" asChild>
+                <Link to="/investigations/new">New Investigation</Link>
+              </Button>
+            )}
           </div>
         </div>
 
+        {/* Mock notice */}
         <div className="bg-white border border-slate-200 rounded-lg p-4 mb-8">
           <div className="flex items-center gap-2 text-xs text-amber-700 bg-amber-50 border-amber-100 rounded-md px-3 py-2 mb-3">
             <AlertTriangle className="w-3 h-3 mr-1.5" />
-            <span>{MOCK_NOTICE}</span>
+            <span>{mockInvestigationService.getMockNotice()}</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <p className="text-slate-600"><span className="font-medium text-slate-900">Client request type:</span> {state.inputType ?? "—"}</p>
-            <p className="text-slate-600"><span className="font-medium text-slate-900">Raw client request:</span> “{state.clientRequest ?? "—"}”</p>
+            <p className="text-slate-600">
+              <span className="font-medium text-slate-900">Client request type:</span>{" "}
+              {investigation.inputType}
+            </p>
+            <p className="text-slate-600">
+              <span className="font-medium text-slate-900">Raw client request:</span>{" "}
+              “{investigation.clientRequest}”
+            </p>
           </div>
         </div>
 
@@ -327,13 +172,13 @@ export const InvestigationResults = () => {
               <ShieldAlert className="w-4 h-4 text-slate-500" />
               <CardTitle>Agent findings</CardTitle>
               <Badge variant="secondary" className="ml-auto text-[10px]">
-                5 agents complete
+                {investigation.agentFindings.length} agents complete
               </Badge>
             </div>
           </CardHeader>
           <CardContent className="p-0 pt-0">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 p-4 border-t border-slate-100">
-              {agentFindings.map((f) => (
+              {investigation.agentFindings.map((f) => (
                 <AgentStatusCard key={f.agent} finding={f} />
               ))}
             </div>
@@ -347,37 +192,45 @@ export const InvestigationResults = () => {
               <FindingCard
                 type="confirmed"
                 title="Confirmed Requirements"
-                items={confirmedRequirements.map((r) => renderRequirementItem(r, "confirmed"))}
+                items={investigation.confirmedRequirements.map((r) =>
+                  renderRequirementItem(r, "confirmed")
+                )}
                 emptyMessage="No requirements confirmed by the client's words."
               />
               <FindingCard
                 type="unclear"
                 title="Unclear Requirements"
-                items={unclearRequirements.map((r) => renderRequirementItem(r, "unclear"))}
+                items={investigation.unclearRequirements.map((r) =>
+                  renderRequirementItem(r, "unclear")
+                )}
                 emptyMessage="No unclear requirements identified."
               />
               <FindingCard
                 type="missing"
                 title="Missing Requirements"
-                items={missingRequirements.map((r) => renderRequirementItem(r, "missing"))}
+                items={investigation.missingRequirements.map((r) =>
+                  renderRequirementItem(r, "missing")
+                )}
                 emptyMessage="No missing requirements identified."
               />
               <FindingCard
                 type="risk"
                 title="Risk Register"
-                items={risks.map((r) => renderRiskItem(r))}
+                items={investigation.risks.map((r) => renderRiskItem(r))}
                 emptyMessage="No risks identified."
               />
               <FindingCard
                 type="evidence"
                 title="Evidence"
-                items={evidence.map((e) => renderEvidenceItem(e))}
+                items={investigation.evidence.map((e) => renderEvidenceItem(e))}
                 emptyMessage="No evidence traced."
               />
               <FindingCard
                 type="question"
                 title="Clarification Questions"
-                items={questions.map((q) => renderQuestionItem(q))}
+                items={investigation.questions.map((q) =>
+                  renderQuestionItem(q)
+                )}
                 emptyMessage="No clarification questions."
               />
             </>
@@ -387,7 +240,9 @@ export const InvestigationResults = () => {
                 <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mx-auto mb-4">
                   <ShieldAlert className="w-8 h-8" />
                 </div>
-                <h3 className="font-semibold text-slate-900 mb-2">No findings yet</h3>
+                <h3 className="font-semibold text-slate-900 mb-2">
+                  No findings yet
+                </h3>
                 <p className="text-sm text-slate-500 mb-6">
                   Start an investigation to see confirmed requirements, risks, and clarification
                   questions.

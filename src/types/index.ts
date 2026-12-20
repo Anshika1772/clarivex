@@ -34,6 +34,8 @@ export interface ClarificationQuestion {
   priority: Priority;
   relatedSection: string;
   agent: AgentName;
+  answer?: string;
+  status: "pending" | "answered" | "skipped";
 }
 
 export interface RiskItem {
@@ -51,6 +53,7 @@ export interface RequirementItem {
   title: string;
   description: string;
   source?: string;
+  status?: "confirmed" | "unclear" | "missing" | "updated";
 }
 
 export interface Investigation {
@@ -66,6 +69,18 @@ export interface Investigation {
   riskCount: number;
 }
 
+export interface VerifiedBrief {
+  id: string;
+  investigationId: string;
+  projectOverview: string;
+  objectives: string;
+  functionalRequirements: string;
+  constraints: string;
+  dependencies: string;
+  openQuestions: string;
+  updatedAt: string;
+}
+
 export interface InvestigationDetail extends Investigation {
   confirmedRequirements: RequirementItem[];
   unclearRequirements: RequirementItem[];
@@ -74,4 +89,7 @@ export interface InvestigationDetail extends Investigation {
   evidence: EvidenceItem[];
   questions: ClarificationQuestion[];
   agentFindings: AgentFinding[];
+  approvalStatus: "pending" | "approved" | "changes-requested";
+  approvedAt?: string;
+  brief?: VerifiedBrief;
 }
