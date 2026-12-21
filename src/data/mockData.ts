@@ -239,6 +239,12 @@ const seedAgentFindings: AgentFinding[] = [
     confidence: 90,
   },
   {
+    agent: "Missing Decisions Agent",
+    status: "completed" as AgentStatus,
+    findings: ["Decision needed: platform and hosting approach", "Decision needed: initial catalogue scope"],
+    confidence: 88,
+  },
+  {
     agent: "Validation Agent",
     status: "completed" as AgentStatus,
     findings: ["All confirmed requirements traced to client phrases", "No unsupported assumptions marked as confirmed"],

@@ -7,6 +7,12 @@ import { Input } from "@/components/ui/Input";
 import { Label } from "@/components/ui/Label";
 import { Separator } from "@/components/ui/Label";
 import { Textarea } from "@/components/ui/Textarea";
+import { Navbar } from "@/components/layout/Navbar";
+import { mockInvestigationService } from "@/services/mockInvestigationService";
+import {
+  generateInvestigationId,
+  storeProjectContext,
+} from "@/utils/projectContext";
 import type { InputType } from "@/types";
 
 const INPUT_TYPES: { value: InputType; label: string; icon: React.ElementType; hint: string }[] = [
@@ -47,11 +53,21 @@ export const NewInvestigation = () => {
     setSubmitting(true);
     // Simulate submission hand-off to the backend (not implemented in this milestone).
     setTimeout(() => {
-      navigate("/investigations/demo-001/results", {
+      const investigationId = generateInvestigationId();
+      storeProjectContext(investigationId, form.projectContext);
+      mockInvestigationService.createInvestigation({
+        id: investigationId,
+        projectName: form.projectName,
+        clientRequest: form.clientRequest,
+        inputType: form.inputType,
+      });
+      navigate(`/investigations/${investigationId}/results`, {
         state: {
+          investigationId,
           projectName: form.projectName,
           clientRequest: form.clientRequest,
           inputType: form.inputType,
+          projectContext: form.projectContext,
         },
       });
     }, 800);
@@ -68,7 +84,8 @@ export const NewInvestigation = () => {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <div className="flex max-w-5xl mx-auto">
+      <Navbar />
+      <div className="flex max-w-6xl mx-auto">
         <aside className="hidden lg:w-80 border-r border-slate-200 bg-white p-6">
           <Card className="p-5 mb-6">
             <CardHeader>
@@ -94,7 +111,7 @@ export const NewInvestigation = () => {
 
         <main className="flex-1 py-10 md:py-16 px-4">
           <div className="max-w-3xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-center gap-6 mb-10">
+            <div className="rounded-2xl border border-slate-200 bg-white px-6 py-5 md:px-8 mb-8 shadow-sm">
               <div>
                 <h1 className="text-3xl font-bold text-slate-900 mb-1">New Investigation</h1>
                 <p className="text-sm text-slate-500">

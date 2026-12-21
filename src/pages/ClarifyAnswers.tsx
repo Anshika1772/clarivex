@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useLocation, useParams, useNavigate } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
@@ -7,11 +7,14 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { mockInvestigationService } from "@/services/mockInvestigationService";
 import { QuestionAnswerItem } from "@/components/investigation/QuestionAnswerItem";
+import { resolveProjectContext } from "@/utils/projectContext";
 import type { ClarificationQuestion } from "@/types";
 
 export const ClarifyAnswers = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const projectContext = id ? resolveProjectContext(id, location.state) : "";
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
 
@@ -32,7 +35,9 @@ export const ClarifyAnswers = () => {
     // Simulate submission delay
     setTimeout(() => {
       mockInvestigationService.submitAnswers(id ?? "", answers);
-      navigate(`/investigations/${id}/reanalysis`);
+      navigate(`/investigations/${id}/results`, {
+        state: { investigationId: id, projectContext },
+      });
     }, 800);
   };
 
@@ -100,37 +105,42 @@ export const ClarifyAnswers = () => {
         </Card>
 
         {/* Questions list */}
-        <form onSubmit={handleSubmit} className="space-y-0">
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-3">
           {questions.map((question) => (
             <QuestionAnswerItem
               key={question.id}
               question={question}
+              value={answers[question.id] ?? ""}
               onAnswerChange={handleAnswerChange}
             />
           ))}
-        </form>
+          </div>
 
-        {/* Submit button */}
-        <div className="mt-8 flex items-center justify-between">
-          <Button variant="ghost" asChild>
-            <button
+          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-between gap-3">
+            <Button
+              variant="ghost"
               type="button"
-              onClick={() => navigate(`/investigations/${id}/results`)}
+              onClick={() =>
+                navigate(`/investigations/${id}/results`, {
+                  state: { investigationId: id, projectContext },
+                })
+              }
               className="flex items-center gap-1.5"
             >
-              <ChevronRight className="w-4 h-4" rotate="-180" />
+              <ChevronRight className="w-4 h-4 rotate-180" />
               Back to Results
-            </button>
-          </Button>
-          <Button
-            type="submit"
-            size="lg"
-            disabled={submitting || answeredCount === 0}
-            className="w-full md:w-auto"
-          >
-            {submitting ? "Submitting…" : "Submit Answers"}
-          </Button>
-        </div>
+            </Button>
+            <Button
+              type="submit"
+              size="lg"
+              disabled={submitting || answeredCount === 0}
+              className="w-full sm:w-auto"
+            >
+              {submitting ? "Submitting…" : "Submit Answers"}
+            </Button>
+          </div>
+        </form>
       </div>
 
       <Footer />

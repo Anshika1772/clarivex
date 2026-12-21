@@ -179,7 +179,7 @@ export const Dashboard = () => {
                 <Card className="overflow-hidden">
                   <CardHeader className="flex flex-row items-center justify-between pb-4">
                     <CardTitle>Recent investigations</CardTitle>
-                    <Link to="#" className="text-xs font-medium text-blue-600 hover:underline">
+                    <Link to="/dashboard" className="text-xs font-medium text-blue-600 hover:underline">
                       View all
                     </Link>
                   </CardHeader>
@@ -214,7 +214,7 @@ export const Dashboard = () => {
                               </div>
                               <div>
                                 <Link
-                                  to={`/investigations/${inv.id}`}
+                                  to={`/investigations/${inv.id}/results`}
                                   className="font-medium text-slate-900 hover:text-blue-600 transition-colors"
                                 >
                                   {inv.projectName}

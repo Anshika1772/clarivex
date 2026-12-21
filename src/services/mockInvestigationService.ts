@@ -1,11 +1,13 @@
 import type {
   Investigation,
   InvestigationDetail,
+  InputType,
   VerifiedBrief,
 } from "@/types";
 import {
   MOCK_INVESTIGATIONS,
   MOCK_INVESTIGATION_DETAIL,
+  getSeedInvestigationDetail,
 } from "@/data/mockData";
 
 const STORAGE_KEY = "clarivex_investigations";
@@ -66,6 +68,33 @@ if (investigationMap.size === 0) {
 }
 
 export const mockInvestigationService = {
+  createInvestigation({
+    id,
+    projectName,
+    clientRequest,
+    inputType,
+  }: {
+    id: string;
+    projectName: string;
+    clientRequest: string;
+    inputType: InputType;
+  }): InvestigationDetail {
+    const seed = getSeedInvestigationDetail(inputType);
+    const created: StoredInvestigation = {
+      ...seed,
+      id,
+      projectName,
+      clientRequest,
+      inputType,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      status: "investigating",
+      answers: {},
+    };
+    investigationMap.set(id, created);
+    saveToStorage(investigationMap);
+    return { ...created } as InvestigationDetail;
+  },
   /**
    * Retrieve an investigation by ID. Falls back to seed data if not in storage.
    * Clearly labelled as mock — no backend call is made.

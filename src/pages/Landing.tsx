@@ -15,7 +15,7 @@ const howItWorks = [
   {
     step: 2,
     title: "Specialist agents investigate",
-    description: "Five agents extract stated requirements, detect ambiguity, surface risks, and validate evidence.",
+    description: "Six agents extract requirements, detect ambiguity, surface risks and decisions, and validate evidence.",
   },
   {
     step: 3,
@@ -47,6 +47,10 @@ const agents = [
     role: "Generates prioritised questions the client must answer.",
   },
   {
+    name: "Missing Decisions Agent",
+    role: "Surfaces decisions and requirements that the client or brief has not yet addressed.",
+  },
+  {
     name: "Validation Agent",
     role: "Checks evidence and blocks unsupported assumptions.",
   },
@@ -75,17 +79,31 @@ export const Landing = () => (
   <div className="min-h-screen bg-white text-slate-900">
     <Navbar />
 
-    <section className="relative min-h-[700px] flex items-center justify-center overflow-hidden bg-slate-900">
+    <section className="relative min-h-[700px] flex items-center justify-center overflow-hidden bg-[#0b1020]">
       <div className="absolute inset-0 z-0">
-        <VantaHalo className="w-full h-full" backgroundColor={0x0a0a12} baseColor={0x2563eb} minHeight={700} />
+        <VantaHalo
+          className="w-full h-full"
+          backgroundColor={0x0b1020}
+          baseColor={0x863bff}
+          size={1.5}
+          amplitudeFactor={1.5}
+          xOffset={0}
+          yOffset={0}
+          mouseControls={true}
+          touchControls={true}
+          gyroControls={false}
+          minHeight={700}
+        />
       </div>
-      <div className="absolute inset-0 z-10 bg-slate-900/55 backdrop-blur-sm" />
 
-      <div className="relative z-20 px-4 max-w-4xl text-center">
-        <div className="animate-fade-in-scale mb-8">
-          <img src="/favicon.svg" alt="CLARIVEX" className="w-24 h-24 mx-auto drop-shadow-lg" />
+      <div className="relative z-10 px-4 max-w-4xl text-center">
+        <div className="hero-logo animate-fade-in-scale mx-auto mb-6">
+          <img
+            src="/logo.png"
+            alt="CLARIVEX"
+            className="h-28 w-28 sm:h-32 sm:w-32 md:h-36 md:w-36 object-contain"
+          />
         </div>
-
         <h1 className="text-balance text-4xl md:text-6xl font-bold text-white tracking-tight leading-tight mb-6">
           Don't build on assumptions.<br />
           <span className="text-blue-400">Build on clarity.</span>
@@ -184,7 +202,7 @@ export const Landing = () => (
     <section className="py-20 border-y border-slate-100 px-4">
       <div className="container-page">
         <div className="section-header">
-          <h2 className="section-title">Five specialist agents</h2>
+          <h2 className="section-title">Six specialist agents</h2>
           <p className="section-subtitle">
             Each agent owns one part of the investigation. Nothing is assumed without evidence.
           </p>

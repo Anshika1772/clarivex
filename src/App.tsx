@@ -1,9 +1,14 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 import { Landing } from "@/pages/Landing";
 import { Dashboard } from "@/pages/Dashboard";
 import { NewInvestigation } from "@/pages/NewInvestigation";
 import { InvestigationResults } from "@/pages/InvestigationResults";
 import { ClarifyAnswers } from "@/pages/ClarifyAnswers";
+
+const ReanalysisRedirect = () => {
+  const { id } = useParams();
+  return <Navigate to={`/investigations/${id}/results`} replace />;
+};
 
 export default function App() {
   return (
@@ -20,6 +25,7 @@ export default function App() {
           path="/investigations/:id/clarify"
           element={<ClarifyAnswers />}
         />
+        <Route path="/investigations/:id/reanalysis" element={<ReanalysisRedirect />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

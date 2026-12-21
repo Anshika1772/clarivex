@@ -9,6 +9,7 @@ export type AgentName =
   | "Intent Detective"
   | "Risk Analyst"
   | "Clarification Agent"
+  | "Missing Decisions Agent"
   | "Validation Agent";
 
 export type AgentStatus = "idle" | "running" | "completed" | "error";

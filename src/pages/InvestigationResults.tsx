@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { ChevronRight, ShieldAlert, AlertTriangle } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/Badge";
@@ -16,6 +16,7 @@ import { AgentStatusCard } from "@/components/investigation/AgentStatus";
 import { FindingCard } from "@/components/investigation/FindingCard";
 import { PriorityBadge } from "@/components/investigation/AgentStatus";
 import { mockInvestigationService } from "@/services/mockInvestigationService";
+import { resolveProjectContext } from "@/utils/projectContext";
 import type {
   ClarificationQuestion,
   EvidenceItem,
@@ -89,6 +90,8 @@ const renderQuestionItem = (item: ClarificationQuestion) => (
 export const InvestigationResults = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const projectContext = id ? resolveProjectContext(id, location.state) : "";
 
   const investigation = mockInvestigationService.getInvestigation(id ?? "");
 
@@ -131,11 +134,14 @@ export const InvestigationResults = () => {
           </div>
           <div className="flex items-center gap-3">
             <Button variant="ghost" asChild>
-              <Link to="/">Back to dashboard</Link>
+              <Link to="/dashboard">Back to dashboard</Link>
             </Button>
             {investigation.questions.some((q) => q.status === "pending") ? (
               <Button variant="secondary" asChild>
-                <Link to={`/investigations/${id}/clarify`}>
+                <Link
+                  to={`/investigations/${id}/clarify`}
+                  state={{ investigationId: id, projectContext }}
+                >
                   Answer Clarification Questions
                 </Link>
               </Button>
@@ -162,6 +168,12 @@ export const InvestigationResults = () => {
               <span className="font-medium text-slate-900">Raw client request:</span>{" "}
               “{investigation.clientRequest}”
             </p>
+            {projectContext && (
+              <p className="text-slate-600 md:col-span-2">
+                <span className="font-medium text-slate-900">Project context:</span>{" "}
+                {projectContext}
+              </p>
+            )}
           </div>
         </div>
 
@@ -261,7 +273,7 @@ export const InvestigationResults = () => {
               Clarivex frontend milestone — demo data only. Backend and LangGraph agents integrate
               next.
             </p>
-            <Button variant="ghost" onClick={() => navigate("/")}>
+            <Button variant="ghost" onClick={() => navigate("/dashboard")}>
               Done
             </Button>
           </div>

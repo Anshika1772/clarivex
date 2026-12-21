@@ -127,4 +127,32 @@
   .animate-fade-in-scale {
     animation: fadeInScale 0.8s ease-out forwards;
   }
+
+  .hero-logo {
+    width: fit-content;
+    filter:
+      drop-shadow(0 0 14px rgba(34, 211, 238, 0.32))
+      drop-shadow(0 0 26px rgba(134, 59, 255, 0.38));
+  }
+
+  .vanta-halo canvas {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .vanta-halo[data-vanta-failed="true"] {
+    background:
+      radial-gradient(circle at 50% 45%, rgba(134, 59, 255, 0.38), transparent 48%),
+      #0b1020;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-scale {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
 }

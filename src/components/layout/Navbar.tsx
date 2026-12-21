@@ -4,7 +4,7 @@ import { LayoutDashboard, FileText, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 const navigation = [
-  { name: "Dashboard", href: "/", icon: LayoutDashboard },
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "New Investigation", href: "/investigations/new", icon: FileText },
 ];
 

@@ -57,6 +57,11 @@ export const Footer = () => (
             </li>
             <li>
               <Link to="/" className="hover:text-blue-600 transition-colors">
+                Missing Decisions Agent
+              </Link>
+            </li>
+            <li>
+              <Link to="/" className="hover:text-blue-600 transition-colors">
                 Validation Agent
               </Link>
             </li>

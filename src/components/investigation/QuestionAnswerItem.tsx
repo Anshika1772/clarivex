@@ -4,11 +4,13 @@ import { AnswerStatusBadge } from "@/components/investigation/AnswerStatusBadge"
 
 interface QuestionAnswerItemProps {
   question: ClarificationQuestion;
+  value: string;
   onAnswerChange: (questionId: string, answer: string) => void;
 }
 
 export const QuestionAnswerItem = ({
   question,
+  value,
   onAnswerChange,
 }: QuestionAnswerItemProps) => {
   return (
@@ -27,9 +29,8 @@ export const QuestionAnswerItem = ({
       <Textarea
         label="Your answer"
         placeholder="Type your answer here…"
-        value={question.answer ?? ""}
+        value={value}
         onChange={(e) => onAnswerChange(question.id, e.target.value)}
-        error={question.status === "pending" ? "Answer required" : undefined}
       />
     </div>
   );
