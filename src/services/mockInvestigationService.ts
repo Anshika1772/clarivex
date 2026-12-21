@@ -6,9 +6,11 @@ import type {
 } from "@/types";
 import {
   MOCK_INVESTIGATIONS,
-  MOCK_INVESTIGATION_DETAIL,
   getSeedInvestigationDetail,
+  getDemoInvestigationDetail,
+  DEMO_PROJECT_CONTEXTS,
 } from "@/data/mockData";
+import { storeProjectContext } from "@/utils/projectContext";
 
 const STORAGE_KEY = "clarivex_investigations";
 const MOCK_NOTICE =
@@ -38,34 +40,35 @@ function saveToStorage(map: Map<string, StoredInvestigation>): void {
   }
 }
 
-function seedMap(): Map<string, StoredInvestigation> {
-  const map = new Map<string, StoredInvestigation>();
-  for (const inv of MOCK_INVESTIGATIONS) {
-    const detail: StoredInvestigation = {
-      ...MOCK_INVESTIGATION_DETAIL,
-      id: inv.id,
-      projectName: inv.projectName,
-      clientRequest: inv.clientRequest,
-      inputType: inv.inputType,
-      status: inv.status,
-      createdAt: inv.createdAt,
-      updatedAt: inv.updatedAt,
-      pendingClarifications: inv.pendingClarifications,
-      totalFindings: inv.totalFindings,
-      riskCount: inv.riskCount,
-      approvalStatus: "pending",
-      answers: {},
-    };
-    map.set(inv.id, detail);
-  }
-  return map;
+function seedDetailFor(inv: Investigation): StoredInvestigation {
+  return { ...getDemoInvestigationDetail(inv), answers: {} };
 }
 
 let investigationMap = loadFromStorage();
-if (investigationMap.size === 0) {
-  investigationMap = seedMap();
-  saveToStorage(investigationMap);
+for (const inv of MOCK_INVESTIGATIONS) {
+  const existing = investigationMap.get(inv.id);
+  const seed = seedDetailFor(inv);
+  const questions = seed.questions.map((question) => {
+    const existingQuestion = existing?.questions?.find(
+      (candidate) => candidate.id === question.id,
+    );
+    if (!existingQuestion || existingQuestion.status === "pending") {
+      return question;
+    }
+    return {
+      ...question,
+      status: existingQuestion.status,
+      answer: existingQuestion.answer,
+    };
+  });
+  investigationMap.set(inv.id, {
+    ...seed,
+    questions,
+    answers: existing?.answers ?? {},
+  });
+  storeProjectContext(inv.id, DEMO_PROJECT_CONTEXTS[inv.id] ?? "");
 }
+saveToStorage(investigationMap);
 
 export const mockInvestigationService = {
   createInvestigation({
@@ -104,10 +107,20 @@ export const mockInvestigationService = {
     if (stored) {
       return { ...stored } as InvestigationDetail;
     }
-    const seed = { ...MOCK_INVESTIGATION_DETAIL, id } as InvestigationDetail;
+    const demoIds = new Set(MOCK_INVESTIGATIONS.map((inv) => inv.id));
+    if (demoIds.has(id)) {
+      const inv = MOCK_INVESTIGATIONS.find((item) => item.id === id);
+      if (inv) {
+        const seed = seedDetailFor(inv);
+        investigationMap.set(id, { ...seed, answers: {} } as StoredInvestigation);
+        saveToStorage(investigationMap);
+        return { ...seed } as InvestigationDetail;
+      }
+    }
+    const seed = { ...getSeedInvestigationDetail(), id } as InvestigationDetail;
     investigationMap.set(id, { ...seed, answers: {} } as StoredInvestigation);
     saveToStorage(investigationMap);
-    return seed;
+    return { ...seed } as InvestigationDetail;
   },
 
   /**

@@ -6,6 +6,7 @@ import {
   CheckCircle,
   Layout,
   Mail,
+  ChevronRight,
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -20,6 +21,7 @@ import {
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { VantaWaves } from "@/components/ui/VantaWaves";
 import type { Investigation, InvestigationStatus } from "@/types";
 
 const DEMO_DATA: Investigation[] = [
@@ -69,12 +71,13 @@ const statusLabels: Record<InvestigationStatus, string> = {
   archived: "Archived",
 };
 
-const statusVariants: Record<InvestigationStatus, string> = {
-  draft: "bg-slate-100 text-slate-700 border-slate-200",
-  investigating: "bg-blue-50 text-blue-700 border-blue-100",
-  completed: "bg-green-50 text-green-700 border-green-100",
-  archived: "bg-slate-100 text-slate-500 border-slate-200",
-};
+const statusVariants: Record<InvestigationStatus, string> =
+  {
+    draft: "bg-slate-100 text-slate-700 border-slate-200",
+    investigating: "bg-blue-50 text-blue-700 border-blue-100 transition-all duration-200 group-hover:border-blue-200 group-hover:shadow-sm",
+    completed: "bg-green-50 text-green-700 border-green-100 transition-all duration-200 group-hover:border-green-200 group-hover:shadow-sm",
+    archived: "bg-slate-100 text-slate-500 border-slate-200",
+  };
 
 const inputTypeLabels: Record<string, string> = {
   email: "Client email",
@@ -133,27 +136,31 @@ export const Dashboard = () => {
       <div className="flex flex-col lg:flex-row">
         <Sidebar />
         <main className="flex-1">
-          <div className="container-page py-8">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-10">
-              <div>
-                <h1 className="text-3xl font-bold text-slate-900 mb-1">Dashboard</h1>
-                <p className="text-sm text-slate-500">
-                  Overview of your investigations
-                </p>
+          <div className="container-page py-6 md:py-8">
+            <section className="dashboard-waves-hero relative isolate mb-8 overflow-hidden rounded-2xl border border-blue-100/80 content-reveal" data-reveal>
+              <VantaWaves />
+              <div className="dashboard-waves-overlay pointer-events-none absolute inset-0" />
+              <div className="relative z-10 flex min-h-[210px] flex-col justify-between gap-8 p-6 sm:p-8 lg:min-h-[220px] lg:flex-row lg:items-center">
+                <div className="max-w-xl">
+                  <h1 className="page-title text-slate-950">Dashboard</h1>
+                  <p className="mt-2 text-sm sm:text-base text-slate-600">
+                    Overview of your investigations
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Link to="/investigations/new">
+                    <Button className="shadow-sm">New Investigation</Button>
+                  </Link>
+                </div>
               </div>
-              <div className="flex items-center gap-3 w-full lg:w-auto justify-end lg:justify-start">
-                <Link to="/investigations/new">
-                  <Button>New Investigation</Button>
-                </Link>
-              </div>
-            </div>
+            </section>
 
             {/* Summary cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5 mb-8 md:mb-10" data-reveal>
               {stats.map((stat) => {
                 const Icon = stat.icon;
                 return (
-                  <Card key={stat.title} className="p-5">
+                  <Card key={stat.title} className="p-5 card-reveal">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm text-slate-500">{stat.title}</p>
@@ -174,9 +181,9 @@ export const Dashboard = () => {
             </div>
 
             {/* Recent investigations */}
-            <div className="grid lg:grid-cols-3 gap-6">
+            <div className="grid lg:grid-cols-3 gap-5 md:gap-6" data-reveal>
               <div className="lg:col-span-2">
-                <Card className="overflow-hidden">
+                <Card className="overflow-hidden glass-panel-blue transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-px">
                   <CardHeader className="flex flex-row items-center justify-between pb-4">
                     <CardTitle>Recent investigations</CardTitle>
                     <Link to="/dashboard" className="text-xs font-medium text-blue-600 hover:underline">
@@ -203,22 +210,22 @@ export const Dashboard = () => {
                       </div>
                     ) : (
                       <div className="border-t border-slate-100">
-                        {DEMO_DATA.map((inv) => (
-                          <div
+                        {DEMO_DATA.map((inv, index) => (
+                          <Link
                             key={inv.id}
-                            className="flex items-center justify-between py-4 border-b border-slate-100 last:border-b-0"
+                            to={`/investigations/${inv.id}/results`}
+                            aria-label={`Open ${inv.projectName} investigation results`}
+                            className="recent-investigation-row group relative flex cursor-pointer items-center justify-between py-4 pr-8 border-b border-slate-100 last:border-b-0"
+                            style={{ animationDelay: `${index * 55}ms` }}
                           >
                             <div className="flex items-center gap-3">
                               <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
                                 <Mail className="w-5 h-5" />
                               </div>
                               <div>
-                                <Link
-                                  to={`/investigations/${inv.id}/results`}
-                                  className="font-medium text-slate-900 hover:text-blue-600 transition-colors"
-                                >
+                                <span className="font-medium text-slate-900 group-hover:text-blue-600 transition-colors duration-200">
                                   {inv.projectName}
-                                </Link>
+                                </span>
                                 <p className="text-xs text-slate-500">
                                   {inputTypeLabels[inv.inputType]} &middot;{" "}
                                   {new Date(inv.updatedAt).toLocaleDateString()}
@@ -239,7 +246,11 @@ export const Dashboard = () => {
                                 {inv.pendingClarifications} open
                               </Badge>
                             </div>
-                          </div>
+                            <ChevronRight
+                              aria-hidden="true"
+                              className="recent-investigation-arrow absolute right-3 w-4 h-4 text-blue-500"
+                            />
+                          </Link>
                         ))}
                       </div>
                     )}
@@ -253,7 +264,7 @@ export const Dashboard = () => {
               </div>
 
               <div className="lg:col-span-1">
-                <Card className="p-6">
+                <Card className="p-6 glass-panel transition-[border-color,box-shadow,transform] duration-200">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                       <Layout className="w-4 h-4" /> Project status

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
-import Vanta from "vanta";
 import * as THREE from "three";
+import Halo from "vanta/src/vanta.halo.js";
 
 // Vanta does not ship official TypeScript types; cast to `any` for flexibility.
 type VantaInstance = {
@@ -41,6 +41,13 @@ export const VantaHalo: React.FC<VantaHaloProps> = ({
     const container = containerRef.current;
     if (!container) return undefined;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      container.dataset.vantaFailed = "reduced-motion";
+      return undefined;
+    }
+
+    delete container.dataset.vantaFailed;
+
     if (container.dataset.vantaInitialized === "true") {
       return undefined;
     }
@@ -48,7 +55,7 @@ export const VantaHalo: React.FC<VantaHaloProps> = ({
     let instance: VantaInstance | null = null;
 
     try {
-      instance = Vanta.HALO({
+      instance = Halo({
         el: container,
         THREE: THREE as any,
         backgroundColor,

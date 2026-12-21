@@ -83,6 +83,7 @@ export interface VerifiedBrief {
 }
 
 export interface InvestigationDetail extends Investigation {
+  summary?: string;
   confirmedRequirements: RequirementItem[];
   unclearRequirements: RequirementItem[];
   missingRequirements: RequirementItem[];

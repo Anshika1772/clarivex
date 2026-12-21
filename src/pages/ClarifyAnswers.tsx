@@ -61,19 +61,19 @@ export const ClarifyAnswers = () => {
       <Navbar />
 
       <div className="container-page py-8 md:py-12">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
+        <div className="page-header flex flex-col md:flex-row md:items-center md:justify-between gap-4 content-reveal" data-reveal>
           <div>
-            <h1 className="text-3xl font-bold text-slate-900 mb-1">
+            <h1 className="page-title">
               Clarify Questions
             </h1>
-            <p className="text-sm text-slate-500">
+            <p className="page-description">
               Answer the clarification questions for <strong>{investigation.projectName}</strong>
             </p>
           </div>
         </div>
 
         {/* Mock notice */}
-        <div className="bg-white border border-slate-200 rounded-lg p-4 mb-8">
+        <div className="glass-panel-blue rounded-xl p-5 mb-8" data-reveal>
           <div className="flex items-center gap-2 text-xs text-amber-700 bg-amber-50 border-amber-100 rounded-md px-3 py-2">
             <ChevronRight className="w-3 h-3 mr-1.5" />
             <span>{mockInvestigationService.getMockNotice()}</span>
@@ -81,7 +81,7 @@ export const ClarifyAnswers = () => {
         </div>
 
         {/* Progress indicator */}
-        <Card className="mb-8">
+        <Card className="glass-panel mb-8" data-reveal>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-6">
               <span className="text-sm font-medium text-slate-600">
@@ -106,7 +106,7 @@ export const ClarifyAnswers = () => {
 
         {/* Questions list */}
         <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="space-y-3">
+          <div className="space-y-4">
           {questions.map((question) => (
             <QuestionAnswerItem
               key={question.id}

@@ -14,13 +14,13 @@ export const QuestionAnswerItem = ({
   onAnswerChange,
 }: QuestionAnswerItemProps) => {
   return (
-    <div className="p-4 border border-slate-100 rounded-lg bg-white mb-3">
-      <div className="flex items-start justify-between mb-2">
+    <div className="p-5 md:p-6 border border-slate-200 rounded-xl bg-white shadow-sm">
+      <div className="flex items-start justify-between gap-4 mb-4">
         <div>
-          <h4 className="font-semibold text-slate-900 mb-1">
+          <h4 className="font-semibold text-slate-900 leading-snug mb-2">
             {question.question}
           </h4>
-          <p className="text-xs text-slate-500 mb-2">
+          <p className="text-sm text-slate-500 leading-relaxed">
             {question.reason}
           </p>
         </div>

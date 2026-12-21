@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import { Landing } from "@/pages/Landing";
 import { Dashboard } from "@/pages/Dashboard";
 import { NewInvestigation } from "@/pages/NewInvestigation";
@@ -10,9 +11,48 @@ const ReanalysisRedirect = () => {
   return <Navigate to={`/investigations/${id}/results`} replace />;
 };
 
+const RevealOnRoute = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    let observer: IntersectionObserver | null = null;
+    let fallbackTimer = 0;
+    const timeout = window.setTimeout(() => {
+      const elements = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-reveal]"),
+      );
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer?.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      elements.forEach((element) => observer?.observe(element));
+      fallbackTimer = window.setTimeout(() => {
+        elements.forEach((element) => element.classList.add("is-visible"));
+        observer?.disconnect();
+      }, 1200);
+    }, 50);
+
+    return () => {
+      window.clearTimeout(timeout);
+      window.clearTimeout(fallbackTimer);
+      observer?.disconnect();
+    };
+  }, [location.pathname]);
+
+  return null;
+};
+
 export default function App() {
   return (
     <BrowserRouter>
+      <RevealOnRoute />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/dashboard" element={<Dashboard />} />

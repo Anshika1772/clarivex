@@ -123,12 +123,12 @@ export const InvestigationResults = () => {
       <Navbar />
 
       <div className="container-page py-8 md:py-12">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
+        <div className="page-header flex flex-col md:flex-row md:items-start md:justify-between gap-5 content-reveal" data-reveal>
           <div>
-            <h1 className="text-3xl font-bold text-slate-900 mb-1">
+            <h1 className="page-title">
               Investigation Results
             </h1>
-            <p className="text-sm text-slate-500">
+            <p className="page-description">
               Findings for {investigation.projectName}
             </p>
           </div>
@@ -154,7 +154,7 @@ export const InvestigationResults = () => {
         </div>
 
         {/* Mock notice */}
-        <div className="bg-white border border-slate-200 rounded-lg p-4 mb-8">
+        <div className="glass-panel-blue rounded-xl p-5 md:p-6 mb-8" data-reveal>
           <div className="flex items-center gap-2 text-xs text-amber-700 bg-amber-50 border-amber-100 rounded-md px-3 py-2 mb-3">
             <AlertTriangle className="w-3 h-3 mr-1.5" />
             <span>{mockInvestigationService.getMockNotice()}</span>
@@ -174,11 +174,17 @@ export const InvestigationResults = () => {
                 {projectContext}
               </p>
             )}
+            {investigation.summary && (
+              <p className="text-slate-600 md:col-span-2">
+                <span className="font-medium text-slate-900">Demo summary:</span>{" "}
+                {investigation.summary}
+              </p>
+            )}
           </div>
         </div>
 
         {/* Agent status strip */}
-        <Card className="mb-8">
+        <Card className="glass-panel mb-8" data-reveal>
           <CardHeader className="pb-3">
             <div className="flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-slate-500" />
@@ -268,7 +274,7 @@ export const InvestigationResults = () => {
         </div>
 
         <CardFooter className="mt-8 pt-6 border-t border-slate-100">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 w-full">
             <p className="text-xs text-slate-400">
               Clarivex frontend milestone — demo data only. Backend and LangGraph agents integrate
               next.

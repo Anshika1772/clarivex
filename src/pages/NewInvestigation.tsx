@@ -2,12 +2,11 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FileText, Mail, MessageCircle, Mic, Play, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Label } from "@/components/ui/Label";
-import { Separator } from "@/components/ui/Label";
 import { Textarea } from "@/components/ui/Textarea";
 import { Navbar } from "@/components/layout/Navbar";
+import { VantaRings } from "@/components/ui/VantaRings";
 import { mockInvestigationService } from "@/services/mockInvestigationService";
 import {
   generateInvestigationId,
@@ -85,63 +84,44 @@ export const NewInvestigation = () => {
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar />
-      <div className="flex max-w-6xl mx-auto">
-        <aside className="hidden lg:w-80 border-r border-slate-200 bg-white p-6">
-          <Card className="p-5 mb-6">
-            <CardHeader>
-              <CardTitle>Start Investigation</CardTitle>
-              <CardDescription>
-                Submit a client request to begin the pre-development investigation.
-                No AI analysis runs in this milestone; results shown next are demo data.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="text-sm text-slate-600 space-y-3">
-                <p>What to paste:</p>
-                <ul className="list-disc list-inside text-slate-500 space-y-1">
-                  <li>Client emails</li>
-                  <li>Chat conversations</li>
-                  <li>Rough project briefs</li>
-                  <li>Voice-note transcripts</li>
-                </ul>
-              </div>
-            </CardContent>
-          </Card>
-        </aside>
-
-        <main className="flex-1 py-10 md:py-16 px-4">
-          <div className="max-w-3xl mx-auto">
-            <div className="rounded-2xl border border-slate-200 bg-white px-6 py-5 md:px-8 mb-8 shadow-sm">
-              <div>
-                <h1 className="text-3xl font-bold text-slate-900 mb-1">New Investigation</h1>
-                <p className="text-sm text-slate-500">
-                  Turn a vague client request into a structured brief.
+      <main className="new-investigation-page relative isolate overflow-hidden">
+        <VantaRings />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-white/70 via-sky-50/55 to-slate-50" />
+        <div className="relative z-10 container-page py-8 sm:py-10 md:py-14">
+          <div className="mx-auto max-w-[880px] content-reveal" data-reveal>
+            <form onSubmit={handleSubmit} className="new-investigation-form rounded-[20px] border border-white/90 bg-white/[0.94] px-5 py-7 sm:px-8 sm:py-8 md:px-10 md:py-9 shadow-[0_24px_70px_rgba(15,23,42,0.12)] backdrop-blur-[14px]">
+              <div className="mb-8 text-left">
+                <h1 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-slate-950 leading-tight">
+                  Let&apos;s understand your project.
+                </h1>
+                <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-slate-500">
+                  Start with what you know. CLARIVEX will help uncover what is missing.
                 </p>
               </div>
-            </div>
 
-            <form onSubmit={handleSubmit} className="space-y-8">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-1">
-                  <Label htmlFor="projectName">Project name</Label>
+              <div className="grid md:grid-cols-2 gap-5 md:gap-6">
+                <div className="space-y-2">
+                  <Label htmlFor="projectName" className="text-[13px] font-semibold text-slate-700">Project name</Label>
                   <Input
                     id="projectName"
+                    placeholder="e.g. Acme client portal"
                     value={form.projectName}
                     onChange={(e) =>
                       setForm({ ...form, projectName: e.target.value })
                     }
                     error={errors.projectName}
+                    className="h-11 rounded-lg"
                   />
                 </div>
-                <div className="space-y-1">
-                  <Label htmlFor="inputType">Input type</Label>
+                <div className="space-y-2">
+                  <Label htmlFor="inputType" className="text-[13px] font-semibold text-slate-700">Input type</Label>
                   <select
                     id="inputType"
                     value={form.inputType}
                     onChange={(e) =>
                       setForm({ ...form, inputType: e.target.value as InputType })
                     }
-                    className="input"
+                    className="input h-11 rounded-lg"
                   >
                     {INPUT_TYPES.map((t) => (
                       <option key={t.value} value={t.value}>
@@ -149,78 +129,77 @@ export const NewInvestigation = () => {
                       </option>
                     ))}
                   </select>
+                  <p className="text-xs leading-relaxed text-slate-400">Choose the format closest to the source material.</p>
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <Label htmlFor="clientRequest">Client request</Label>
-                <p className="text-xs text-slate-400 mb-2">
-                  Paste the raw client request exactly as received.
+              <div className="mt-7 space-y-2">
+                <Label htmlFor="clientRequest" className="text-[13px] font-semibold text-slate-700">Client request</Label>
+                <p className="text-sm text-slate-500">
+                  Paste the request in its original words. A few concrete sentences are ideal.
                 </p>
                 <Textarea
                   id="clientRequest"
+                  placeholder="e.g. We need a customer portal for tracking orders and submitting support requests."
                   value={form.clientRequest}
                   onChange={(e) =>
                     setForm({ ...form, clientRequest: e.target.value })
                   }
                   error={errors.clientRequest}
+                  style={{ minHeight: 132 }}
+                  className="rounded-lg leading-6"
                 />
-                <div className="flex items-center justify-between mt-2">
+                <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between pt-1">
                   <span className="text-xs text-slate-400">
                     {requestCharCount}/{MIN_REQUEST_LENGTH} minimum
                   </span>
-                  <div className="flex items-center gap-2">
-                    <Button type="button" variant="ghost" size="sm" onClick={loadExample}>
-                      <Play className="w-3 h-3 mr-1" /> Load example request
-                    </Button>
-                  </div>
+                  <Button type="button" variant="ghost" size="sm" onClick={loadExample} className="self-start sm:self-auto px-0 text-blue-600 hover:text-blue-700 hover:bg-transparent">
+                    <Play className="w-3 h-3" /> Load example request
+                  </Button>
                 </div>
-                <span className="text-xs text-slate-400">
-                  Example: “{EXAMPLE_REQUEST}”
-                </span>
               </div>
 
-              <Separator />
-
-              <div className="space-y-1">
-                <Label htmlFor="projectContext">Project context (optional)</Label>
-                <p className="text-xs text-slate-400">
-                  Additional background that helps the investigation (budget, timeline,
-                  constraints).
+              <div className="mt-7 border-t border-slate-200/80 pt-7 space-y-2">
+                <Label htmlFor="projectContext" className="text-[13px] font-semibold text-slate-700">Project context <span className="font-normal text-slate-400">(optional)</span></Label>
+                <p className="text-sm text-slate-500">
+                  Add useful background such as budget, timeline, audience or constraints.
                 </p>
                 <Textarea
                   id="projectContext"
+                  placeholder="e.g. Launch in 10 weeks; initial audience is internal account managers."
                   value={form.projectContext}
                   onChange={(e) =>
                     setForm({ ...form, projectContext: e.target.value })
                   }
+                  style={{ minHeight: 96 }}
+                  className="rounded-lg leading-6"
                 />
               </div>
 
-              <Button
-                type="submit"
-                size="lg"
-                disabled={submitting}
-                className="w-full"
-              >
-                {submitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Submitting…
-                  </>
-                ) : (
-                  "Start Investigation"
-                )}
-              </Button>
+              <div className="mt-8">
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={submitting}
+                  className="w-full h-12 rounded-lg"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Starting investigation…
+                    </>
+                  ) : (
+                    "Start Investigation"
+                  )}
+                </Button>
+                <p className="mt-3 text-center text-xs leading-relaxed text-slate-400">
+                  Demo mode — no backend record is created.
+                </p>
+              </div>
             </form>
-
-            <p className="mt-8 text-xs text-slate-400 text-center">
-              Demo mode. Submitting creates no backend record. Results shown next are clearly
-              labelled mock data.
-            </p>
           </div>
-        </main>
-      </div>
+        </div>
+      </main>
     </div>
   );
 };
