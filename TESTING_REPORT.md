@@ -54,11 +54,29 @@ Live Gemini integration could not be verified because `backend/.env` does not co
 - AI endpoints return HTTP 503 with `AI service is unavailable`.
 - The frontend displays the safe message without exposing a local file path.
 
+### Live execution evidence (23 December 2026)
+
+- `backend/.env` was absent.
+- `GEMINI_API_KEY` was absent from process, user, and machine environment variables.
+- A safe Gemini probe was attempted through `get_llm().invoke("Reply with OK")`.
+- The probe was blocked with `RuntimeError: AI service is not configured`.
+- A real project was created through `POST /api/projects`:
+  - Project ID: `3`
+  - Title: `Live verification 2026-12-23`
+  - Status: `created`
+- The project was retrieved from the backend and persisted in SQLite.
+- Initial analysis history count: `0`.
+- A real `POST /api/analyze` request returned HTTP 503:
+  - `{"detail":"AI service is unavailable."}`
+- SQLite confirmed project ID `3` remained `created` and had zero analysis records.
+- Live agent outputs, live LangGraph execution, and live Gemini connectivity remain unverified.
+
 Mocked agent outputs were used only for deterministic API persistence tests. No fabricated response was treated as a live AI integration result.
 
 ## Remaining blockers
 
 - Live Gemini agent execution and live agent-to-agent integration remain unverified.
 - Clarification, re-analysis, and final brief browser workflows require a valid Gemini key.
+- No live Gemini API request can be sent until `GEMINI_API_KEY` is configured.
 - Git branch creation and remote push completed successfully.
 - No external production database or production service was configured.
