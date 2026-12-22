@@ -93,6 +93,13 @@ def analyze_project(
             detail=str(error)
         )
 
+    except RuntimeError:
+        db.rollback()
+        raise HTTPException(
+            status_code=503,
+            detail="AI service is unavailable."
+        )
+
     except Exception as error:
         db.rollback()
         print("CLARIVEX ERROR:", error)

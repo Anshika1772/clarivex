@@ -110,7 +110,7 @@ const getLatestAnalysis = async (projectId: number) => {
 
     if (!analyses.length) return null;
 
-    return analyses[analyses.length - 1].result ?? null;
+    return analyses[0].result ?? null;
   } catch {
     return null;
   }

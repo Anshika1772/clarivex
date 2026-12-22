@@ -489,7 +489,7 @@ export const InvestigationResults = () => {
           throw new Error("No saved analysis found for this project.");
         }
 
-        const latestAnalysis = asRecord(analyses[analyses.length - 1]);
+        const latestAnalysis = asRecord(analyses[0]);
         const result = latestAnalysis.result ?? latestAnalysis;
 
         const normalized = normalizeAnalysis(

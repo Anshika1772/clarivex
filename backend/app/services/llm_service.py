@@ -15,9 +15,7 @@ def get_llm():
     api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
-        raise ValueError(
-            f"GEMINI_API_KEY missing. Check this file: {ENV_PATH}"
-        )
+        raise RuntimeError("AI service is not configured.")
 
     return ChatGoogleGenerativeAI(
         model="gemini-3.5-flash-lite",

@@ -84,7 +84,7 @@ export const ClarifyAnswers = () => {
           throw new Error("No saved analysis found for this project.");
         }
 
-        const latest = analyses[analyses.length - 1];
+        const latest = analyses[0];
         const result = latest.result ?? latest;
 
         const mappedQuestions: ClarificationQuestion[] = (
