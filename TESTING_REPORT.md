@@ -3,8 +3,12 @@
 ## Scope and environment
 
 - Application snapshot inspected at `clarivex-dev`.
-- Current workspace was not a Git repository: no `.git` directory or remote metadata was present.
-- Branch, commit, fetch, pull, and push verification could not be performed.
+- The initial workspace snapshot did not contain `.git` metadata.
+- Git was initialized, the repository remote was added, and `origin/dev` was fetched.
+- `origin/dev` commit: `9131aed` (`Complete CLARIVEX backend and frontend integration`)
+- Working branch: `test/clarivex-stability`
+- Pushed commit: `4d9ca27` (`Stabilize CLARIVEX integration`)
+- Remote branch verified: `origin/test/clarivex-stability`
 - Backend: FastAPI, SQLAlchemy, SQLite, LangGraph, Gemini integration.
 - Frontend: React 19, TypeScript, Vite.
 
@@ -56,5 +60,5 @@ Mocked agent outputs were used only for deterministic API persistence tests. No 
 
 - Live Gemini agent execution and live agent-to-agent integration remain unverified.
 - Clarification, re-analysis, and final brief browser workflows require a valid Gemini key.
-- Git branch creation and remote push are blocked by missing repository metadata.
+- Git branch creation and remote push completed successfully.
 - No external production database or production service was configured.
