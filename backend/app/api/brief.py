@@ -6,9 +6,28 @@ from sqlalchemy.orm import Session
 from app.orchestrator.graph import run_clarivex_analysis
 from app.services.brief_generator import generate_project_brief
 from app.database.database import get_db
-from app.database.models import Project, ProjectBrief
+from app.database.models import ClientAnswer, Project, ProjectBrief
 
 router = APIRouter()
+
+
+def _build_analysis_request(
+    original_request: str,
+    answers: list[ClientAnswer]
+) -> str:
+    if not answers:
+        return original_request
+
+    context_parts = [original_request]
+
+    for answer in answers:
+        context_parts.append(
+            "CLIENT CLARIFICATION:\n"
+            f"Question: {answer.question}\n"
+            f"Client's Answer:\n{answer.answer}"
+        )
+
+    return "\n\n".join(context_parts)
 
 
 class BriefRequest(BaseModel):
@@ -31,8 +50,17 @@ def create_project_brief(
                 detail="Project not found."
             )
 
+        answers = db.query(ClientAnswer).filter(
+            ClientAnswer.project_id == project.id
+        ).order_by(
+            ClientAnswer.created_at.asc()
+        ).all()
+
         result = run_clarivex_analysis(
-            project.original_request
+            _build_analysis_request(
+                project.original_request,
+                answers
+            )
         )
 
         brief = generate_project_brief(

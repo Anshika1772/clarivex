@@ -17,7 +17,7 @@
 | Area | Result | Evidence |
 |---|---:|---|
 | Backend Python compilation | Passed | `python -m compileall -q app` |
-| Backend API tests | 9 passed | `python -m pytest -q` |
+| Backend API tests | 10 passed | `python -m pytest -q` |
 | Backend startup | Passed | Uvicorn reached application startup |
 | Backend health | Passed | `GET /health` returned HTTP 200 |
 | Frontend production build | Passed | `npm run build` |
@@ -26,8 +26,11 @@
 | Browser landing page | Passed | CLARIVEX landing rendered |
 | Browser dashboard | Passed | Live backend data loaded; project count and project cards rendered |
 | Browser form validation | Passed | Required project name and minimum request length errors appeared |
-| Browser project creation | Passed | Project was persisted and appeared on dashboard |
-| Browser AI failure handling | Passed | Missing Gemini configuration returned a safe HTTP 503 and UI message |
+| Browser project creation | Passed | Real project ID `6` created and analyzed through the browser |
+| Live Gemini probe | Passed | Minimal real `get_llm().invoke()` request succeeded |
+| Live agent execution | Passed | All six agents executed with real Gemini responses |
+| Live clarification/re-analysis | Passed | Browser answer submission produced a new real analysis |
+| Live brief generation/retrieval | Passed | Browser-generated brief survived refresh |
 
 ## Backend API test coverage
 
@@ -49,34 +52,44 @@ Tests covered valid requests, validation failures, missing projects, database pe
 
 ## AI integration
 
-Live Gemini integration could not be verified because `backend/.env` does not contain `GEMINI_API_KEY`. The application now distinguishes this configuration failure from invalid user input:
+### Gemini configuration and connectivity
 
-- AI endpoints return HTTP 503 with `AI service is unavailable`.
-- The frontend displays the safe message without exposing a local file path.
+- `backend/.env` exists and contains a non-empty `GEMINI_API_KEY`.
+- The key is excluded by `.gitignore` and is not tracked by Git.
+- A safe real request through `get_llm().invoke("Reply with exactly: OK")` succeeded.
+- The configured model is `gemini-3.5-flash-lite`.
+- The installed LangChain Google GenAI dependency accepted the model and returned a response.
 
-### Live execution evidence (23 December 2026)
+### Live agent execution evidence
 
-- `backend/.env` was absent.
-- `GEMINI_API_KEY` was absent from process, user, and machine environment variables.
-- A safe Gemini probe was attempted through `get_llm().invoke("Reply with OK")`.
-- The probe was blocked with `RuntimeError: AI service is not configured`.
-- A real project was created through `POST /api/projects`:
-  - Project ID: `3`
-  - Title: `Live verification 2026-12-23`
-  - Status: `created`
-- The project was retrieved from the backend and persisted in SQLite.
-- Initial analysis history count: `0`.
-- A real `POST /api/analyze` request returned HTTP 503:
-  - `{"detail":"AI service is unavailable."}`
-- SQLite confirmed project ID `3` remained `created` and had zero analysis records.
-- Live agent outputs, live LangGraph execution, and live Gemini connectivity remain unverified.
+The following real Gemini-powered agent calls completed successfully:
 
-Mocked agent outputs were used only for deterministic API persistence tests. No fabricated response was treated as a live AI integration result.
+- Requirement Analyst: 4 outputs
+- Intent Detective: 2 outputs
+- Missing Decision Agent: 4 outputs
+- Risk Analyst: 2 outputs
+- Clarification Agent: 2 outputs
+- Validation Agent: `passed`, `is_valid=true`
+
+### Live end-to-end evidence
+
+- Project ID `4` was created and analyzed through the real API.
+- Initial analysis returned 4 requirements, 2 ambiguities, 5 missing decisions, 2 risks, 2 questions, and passed validation.
+- A real clarification answer was submitted and re-analysis returned 4 requirements, 0 ambiguities, 3 missing decisions, 0 risks, 0 questions, and passed validation.
+- Project ID `4` had 2 analysis records and a saved brief.
+- Project ID `5` was created and analyzed through the API.
+- Browser clarification submission for project `5` produced a real re-analysis containing the submitted cross-platform answer.
+- Browser brief generation for project `5` displayed the submitted answer as a confirmed requirement.
+- Browser refresh retrieved the same saved brief.
+- Project ID `6` was created and analyzed entirely through the browser.
+- Project `6` returned 3 requirements, 2 ambiguities, 5 missing decisions, 2 risks, 2 questions, and passed validation.
+- Project isolation was verified: project `5` had one analysis record and project `4` retained its two analysis records and latest brief.
+
+Mocked agent outputs are used only for deterministic API persistence tests. Live workflow results above came from real Gemini responses.
 
 ## Remaining blockers
 
-- Live Gemini agent execution and live agent-to-agent integration remain unverified.
-- Clarification, re-analysis, and final brief browser workflows require a valid Gemini key.
-- No live Gemini API request can be sent until `GEMINI_API_KEY` is configured.
+- No live Gemini blocker remains for the local workflow.
+- External production database, production deployment, and production credentials were not configured.
 - Git branch creation and remote push completed successfully.
 - No external production database or production service was configured.

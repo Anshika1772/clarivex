@@ -69,3 +69,31 @@
 
 - Browser landing page displayed the updated footer.
 - Frontend production build passed.
+
+## BUG-004: Final brief ignored saved clarification answers
+
+**Severity:** P1
+
+**Reproduction**
+
+- Submit a clarification answer.
+- Re-analysis correctly included the answer.
+- Generate a final brief.
+- Brief generation re-ran the original request only, so saved answers were omitted.
+
+**Root cause**
+
+- `POST /api/brief` queried only `Project.original_request` and did not include `ClientAnswer` records in the analysis context.
+
+**Fix**
+
+- `POST /api/brief` now loads all saved answers for the project in chronological order.
+- The original request and each question/answer pair are combined into the analysis request.
+- Added `test_brief_uses_saved_client_answers` regression coverage.
+
+**Verification**
+
+- Backend suite: 10 tests passed.
+- Live project `4` brief generation used the saved Stripe/order-tracking answer.
+- Live project `5` browser brief displayed the submitted cross-platform answer as a confirmed requirement.
+- Browser refresh retrieved the saved brief.

@@ -6,12 +6,12 @@
 - Isolated in-memory SQLite database
 - Dependency override for `get_db`
 - Deterministic mocked analysis results for API persistence tests
-- No live Gemini calls were used in automated API tests
+- Real Gemini calls were used separately for live integration verification
 
 ## Results
 
-- Total automated API tests: 9
-- Passed: 9
+- Total automated API tests: 10
+- Passed: 10
 - Failed: 0
 - Skipped: 0
 
@@ -41,7 +41,14 @@
 - Project deletion removes the project.
 - Missing project IDs return HTTP 404.
 - AI configuration failure returns HTTP 503 with a safe public message.
+- Saved clarification answers are included in final brief analysis context.
 
-## Live AI limitation
+## Live API and Gemini results
 
-Live Gemini calls were not executed because `GEMINI_API_KEY` was unavailable. The test suite explicitly distinguishes mocked deterministic integration tests from live AI integration.
+- Safe live Gemini request: passed.
+- `POST /api/analyze` for project `4`: real response with 4 requirements, 2 ambiguities, 5 missing decisions, 2 risks, 2 questions, passed validation.
+- `POST /api/answers` for project `4`: real re-analysis with 4 requirements, 0 ambiguities, 3 missing decisions, 0 risks, 0 questions, passed validation.
+- `POST /api/brief` for project `4`: real brief saved and retrieved.
+- `POST /api/analyze` for project `5`: real response and one analysis record.
+- `POST /api/analyze` for project `6`: real response and browser workflow success.
+- Project isolation: project `4` retained 2 analysis records and project `5` retained 1.

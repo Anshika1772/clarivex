@@ -321,6 +321,40 @@ def test_brief_create_and_retrieve(monkeypatch):
     db.close()
 
 
+def test_brief_uses_saved_client_answers(monkeypatch):
+    client, SessionLocal = make_client()
+    project = create_project(client)
+    db = SessionLocal()
+    db.add(
+        ClientAnswer(
+            project_id=project["id"],
+            question="Which payment provider should be used?",
+            answer="Use Stripe.",
+        )
+    )
+    db.commit()
+    db.close()
+
+    captured_requests = []
+
+    def capture_analysis(request):
+        captured_requests.append(request)
+        return make_analysis_result()
+
+    monkeypatch.setattr(brief, "run_clarivex_analysis", capture_analysis)
+
+    response = client.post(
+        "/api/brief",
+        json={"project_id": project["id"]},
+    )
+
+    assert response.status_code == 200
+    assert len(captured_requests) == 1
+    assert project["original_request"] in captured_requests[0]
+    assert "Which payment provider should be used?" in captured_requests[0]
+    assert "Use Stripe." in captured_requests[0]
+
+
 def test_missing_brief_returns_404():
     client, _ = make_client()
     project = create_project(client)
