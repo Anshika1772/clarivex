@@ -53,11 +53,12 @@ STRICT RULES:
 3. Avoid generic questions.
 4. Do not assume the client's answer.
 5. Mention why the question matters.
-6. Link each question to a related requirement.
+6. Link each question to a related requirement or ambiguity.
 7. Assign priority: low, medium, or high.
 8. Avoid duplicate questions.
 9. Prioritize high-impact decisions.
 10. Questions must be understandable to non-technical clients.
+11. Do not invent requirements to create questions.
 
 Return structured clarification questions.
 """

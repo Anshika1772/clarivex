@@ -10,7 +10,6 @@ class AmbiguityExtraction(BaseModel):
 
 
 def detect_ambiguities(original_request: str) -> list[Ambiguity]:
-
     if not original_request or not original_request.strip():
         raise ValueError("Original client request cannot be empty.")
 
@@ -39,6 +38,8 @@ STRICT RULES:
 
 CLIENT REQUEST:
 {original_request}
+
+Return only structured ambiguity results.
 """
 
     result = structured_llm.invoke(prompt)

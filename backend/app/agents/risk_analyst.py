@@ -45,12 +45,17 @@ STRICT RULES:
 6. Do not invent confirmed client decisions.
 7. Avoid duplicate risks.
 8. Return an empty list if no meaningful risk exists.
+9. If a risk relates to an ambiguity rather than a requirement,
+   clearly identify that relationship in related_requirement.
+10. Do not invent a requirement just to associate a risk.
 
 REQUIREMENTS:
 {requirement_data}
 
 AMBIGUITIES:
 {ambiguity_data}
+
+Return structured risk results.
 """
 
     result = structured_llm.invoke(prompt)

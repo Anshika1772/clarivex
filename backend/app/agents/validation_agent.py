@@ -1,6 +1,5 @@
 
 from app.schemas.agent_schemas import (
-    AgentAnalysisResult,
     Requirement,
     Ambiguity,
     Risk,
@@ -17,6 +16,9 @@ def validate_analysis(
     risks: list[Risk],
     questions: list[ClarificationQuestion]
 ) -> ValidationResult:
+
+    if not original_request or not original_request.strip():
+        raise ValueError("Original client request cannot be empty.")
 
     llm = get_llm()
 
@@ -55,6 +57,8 @@ VALIDATION RULES:
 6. Check whether clarification questions resolve actual
    missing or unclear decisions.
 7. Never treat an AI suggestion as a confirmed client decision.
+8. Do not mark an analysis as passed if critical assumptions
+   are unsupported.
 
 STATUS RULES:
 

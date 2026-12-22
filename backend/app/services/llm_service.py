@@ -23,5 +23,6 @@ def get_llm():
         model="gemini-3.5-flash-lite",
         google_api_key=api_key,
         temperature=0.2,
-        max_retries=2,
+        max_retries=5,
+        timeout=90,
     )
