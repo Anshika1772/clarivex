@@ -6,7 +6,7 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "sqlite:///./clarivex.db"
-)
+).replace("postgresql://", "postgresql+psycopg2://", 1)
 
 connect_args = {}
 
