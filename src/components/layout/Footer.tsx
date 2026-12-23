@@ -72,7 +72,7 @@ export const Footer = () => (
       <Separator />
       <div className="flex flex-col md:flex-row justify-between md:items-center gap-3 pt-2 text-xs text-slate-500">
         <p>CLARIVEX &mdash; Agentic AI pre-development investigation platform.</p>
-        <p className="md:text-right md:whitespace-nowrap">Demo data only. No AI analysis is performed in this milestone.</p>
+        <p className="md:text-right md:whitespace-nowrap">Live backend analysis enabled. Results require human review..</p>
       </div>
     </div>
   </footer>
