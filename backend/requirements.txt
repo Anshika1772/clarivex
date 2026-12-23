@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+langgraph
+langchain
+langchain-google-genai
+supabase
+sqlalchemy
+psycopg2-binary
